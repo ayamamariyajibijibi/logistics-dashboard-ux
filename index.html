@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistics Management Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { display: flex; background: #f4f7fe; color: #333; }
+        
+        /* Sidebar */
+        .sidebar { width: 240px; background: #1e293b; color: white; height: 100vh; padding: 20px; position: fixed; }
+        .sidebar h2 { margin-bottom: 30px; font-size: 22px; color: #38bdf8; }
+        .sidebar ul { list-style: none; }
+        .sidebar ul li { padding: 12px 10px; margin-bottom: 10px; border-radius: 6px; cursor: pointer; }
+        .sidebar ul li.active, .sidebar ul li:hover { background: #334155; }
+
+        /* Main Content */
+        .main { margin-left: 240px; padding: 25px; width: 100%; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        
+        /* Stats Cards */
+        .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 25px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .card h3 { font-size: 14px; color: #64748b; }
+        .card p { font-size: 24px; font-weight: bold; margin-top: 8px; color: #0f172a; }
+
+        /* Grid Section: Tracking & Route Optimization */
+        .grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 25px; }
+        .box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .box h3 { margin-bottom: 15px; font-size: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+        
+        /* Map Placeholder */
+        .map-box { background: #e0f2fe; height: 200px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #0369a1; font-weight: bold; border: 2px dashed #7dd3fc; }
+
+        /* Route List */
+        .route-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+        .optimal { background: #dcfce7; color: #166534; }
+        .delay { background: #fee2e2; color: #991b1b; }
+
+        /* Delivery Table */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; color: #475569; font-size: 14px; }
+        .status-transit { color: #d97706; font-weight: bold; }
+        .status-delivered { color: #16a34a; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>LogiTrack UX</h2>
+        <ul>
+            <li class="active">Dashboard</li>
+            <li>Live Shipment Tracking</li>
+            <li>Route Optimization</li>
+            <li>Delivery Management</li>
+            <li>Fleet & Drivers</li>
+        </ul>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h1>Logistics Management Dashboard</h1>
+            <span>Welcome, Ayama Mariya</span>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="cards">
+            <div class="card"><h3>Total Shipments</h3><p>1,240</p></div>
+            <div class="card"><h3>In Transit</h3><p>318</p></div>
+            <div class="card"><h3>Delivered Today</h3><p>890</p></div>
+            <div class="card"><h3>Fuel Saved (Route Opt.)</h3><p>14.5%</p></div>
+        </div>
+
+        <!-- Shipment Tracking & Route Optimization -->
+        <div class="grid-2">
+            <div class="box">
+                <h3>Live Shipment Tracking</h3>
+                <div class="map-box">
+                    [ Live GPS Map View: Truck #KL-07-1234 -> En Route to Kochi ]
+                </div>
+            </div>
+            <div class="box">
+                <h3>Route Optimization Status</h3>
+                <div class="route-item"><span>Route A (NH-66)</span><span class="badge optimal">Optimal (-20 mins)</span></div>
+                <div class="route-item"><span>Route B (Bypass)</span><span class="badge optimal">Clear</span></div>
+                <div class="route-item"><span>Route C (City Center)</span><span class="badge delay">Heavy Traffic</span></div>
+            </div>
+        </div>
+
+        <!-- Delivery Management Table -->
+        <div class="box">
+            <h3>Recent Delivery Management</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tracking ID</th>
+                        <th>Customer</th>
+                        <th>Destination</th>
+                        <th>ETA</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>#SHP-901</td><td>Rahul Nair</td><td>Ernakulam</td><td>Today, 4:30 PM</td><td class="status-transit">In Transit</td></tr>
+                    <tr><td>#SHP-902</td><td>Sneha Menon</td><td>Thrissur</td><td>Delivered</td><td class="status-delivered">Delivered</td></tr>
+                    <tr><td>#SHP-903</td><td>Arjun Das</td><td>Kozhikode</td><td>Tomorrow, 10:00 AM</td><td class="status-transit">In Transit</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
